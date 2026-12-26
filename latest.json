@@ -1,15 +1,9 @@
 {
-  "schema_version": 1,
-  "channel": "stable",
-  "tag_name": "v1.0.0",
-  "name": "גרסה יציבה ראשונית",
-  "body": "עדיין לא פורסמה גרסה מאושרת מהמאגר.",
-  "published_at": "2026-12-26T00:00:00Z",
-  "promoted_at": "2026-12-26T00:00:00Z",
-  "html_url": "https://github.com/arirpays-hue/animated-goggles/releases",
-  "apkUrl": "",
-  "apkName": "",
-  "apkSize": 0,
-  "apkSha256": "",
-  "assets": []
+  "tag_name": "v12.2.0-b1503",
+  "name": "Sonify v12.2.0 (Build",
+  "body": "Direct APK download (signed with persistent key for in-place updates).\nCommit: `5914b3d9ddea46a4d1f84569f609d9aefa076ca4`\n",
+  "published_at": "2026-12-25T14:16:08Z",
+  "promoted_at": "2026-12-26T16:47:59.207Z",
+  "apkUrl": "https://github.com/arirpays-hue/animated-goggles/releases/download/v12.2.0-b1503/Sonify-v12.2.0.apk",
+  "apkSize": 119393792
 }

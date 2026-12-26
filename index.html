@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>מרכז עדכונים רשמי — גרסה יציבה</title>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style>
+    :root {
+      --bg: #090c12;
+      --card: #131824;
+      --card-border: rgba(255, 255, 255, 0.08);
+      --accent: #1db954;
+      --accent-dark: #07150b;
+      --admin-a: #6366f1;
+      --admin-b: #8b5cf6;
+      --text: #f3f6fc;
+      --muted: #98a3b8;
+      --ok: #4ade80;
+      --err: #ff7070;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 20% 0%, #161d30 0%, var(--bg) 55%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 26px 22px;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
+    }
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(29, 185, 84, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(29, 185, 84, 0.45);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+    .channel {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.2px;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 12.5px;
+      margin-bottom: 14px;
+    }
+    .notes {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 14px;
+      padding: 13px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #dbe3f2;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 200px;
+      overflow-y: auto;
+      margin-bottom: 18px;
+    }
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 15px;
+      padding: 14px 18px;
+      font-size: 15.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.985); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-download {
+      background: var(--accent);
+      color: var(--accent-dark);
+    }
+    .btn-promote {
+      background: linear-gradient(135deg, var(--admin-a), var(--admin-b));
+      color: #ffffff;
+      box-shadow: 0 10px 26px rgba(99, 102, 241, 0.35);
+    }
+    .divider {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.08);
+      margin: 22px 0 16px;
+    }
+    .admin-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 12px;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 2px 4px;
+    }
+    .google-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .google-hint {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .status {
+      margin-top: 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      text-align: center;
+      min-height: 18px;
+    }
+    .status.ok { color: var(--ok); font-weight: 700; }
+    .status.err { color: var(--err); font-weight: 700; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="top-row">
+      <span id="verBadge" class="badge">טוען...</span>
+      <span class="channel">ערוץ יציב מאומת</span>
+    </div>
+    <h1 id="verTitle">מרכז העדכונים</h1>
+    <div id="verMeta" class="meta">בודק גרסה אחרונה מאושרת...</div>
+    <div id="verNotes" class="notes">טוען הערות שחרור...</div>
+
+    <a id="downloadBtn" class="btn btn-download hidden" href="#" rel="noopener noreferrer">
+      הורד גרסה יציבה (APK)
+    </a>
+
+    <div class="divider"></div>
+
+    <!-- כניסת מנהל עם Google -->
+    <section id="loginSection" class="google-wrap">
+      <div class="google-hint">כניסת מנהל לניהול גרסאות</div>
+      <div id="googleBtnHost"></div>
+      <div id="loginError" class="status err hidden"></div>
+    </section>
+
+    <!-- מצב מנהל (נפתח אך ורק לחשבון arirpays@gmail.com) — כפתור יחיד -->
+    <section id="adminSection" class="hidden">
+      <div class="admin-header">
+        <span>מחובר: <strong id="adminEmail"></strong></span>
+        <button id="signOutBtn" class="link-btn" type="button">התנתק</button>
+      </div>
+      <button id="promoteBtn" class="btn btn-promote" type="button">
+        העלה גרסה חדשה מהמאגר
+      </button>
+      <div id="statusMsg" class="status"></div>
+    </section>
+  </main>
+
+  <script>
+    // ================================================================
+    // הגדרות — מלא רק את 2 הערכים הבאים אחרי הקמת Google ו-Cloudflare:
+    // ================================================================
+    const CONFIG = {
+      ADMIN_EMAIL: "arirpays@gmail.com",
+      GOOGLE_CLIENT_ID: "YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com",
+      WORKER_URL: "https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev"
+    };
+
+    const $ = (id) => document.getElementById(id);
+    let currentGoogleIdToken = null;
+
+    function setStatus(text, type = "") {
+      const el = $("statusMsg");
+      el.textContent = text;
+      el.className = "status" + (type ? " " + type : "");
+    }
+
+    function decodeJwtPayload(jwt) {
+      const part = jwt.split(".")[1] || "";
+      const pad = "=".repeat((4 - (part.length % 4)) % 4);
+      const b64 = (part + pad).replace(/-/g, "+").replace(/_/g, "/");
+      const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }
+
+    async function loadStableRelease() {
+      try {
+        const res = await fetch("./latest.json?t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+
+        $("verBadge").textContent = data.tag_name || "לא זמין";
+        $("verTitle").textContent = data.name || data.tag_name || "גרסה יציבה";
+
+        const dateStr = data.promoted_at || data.published_at
+          ? new Date(data.promoted_at || data.published_at).toLocaleString("he-IL")
+          : "";
+        const sizeMb = data.apkSize > 0
+          ? ` • ${(data.apkSize / (1024 * 1024)).toFixed(1)} MB`
+          : "";
+        $("verMeta").textContent = dateStr ? `עודכן: ${dateStr}${sizeMb}` : "ערוץ גרסאות יציבות";
+        $("verNotes").textContent = data.body || "ללא הערות שחרור.";
+
+        const apkUrl = data.apkUrl || (data.assets && data.assets[0] && data.assets[0].browser_download_url) || "";
+        const dlBtn = $("downloadBtn");
+        if (apkUrl.startsWith("https://github.com/arirpays-hue/animated-goggles/releases/download/")) {
+          dlBtn.href = apkUrl;
+          dlBtn.classList.remove("hidden");
+        } else {
+          dlBtn.classList.add("hidden");
+        }
+      } catch (_) {
+        $("verBadge").textContent = "לא זמין";
+        $("verMeta").textContent = "לא ניתן לטעון את קובץ הגרסה";
+        $("verNotes").textContent = "ודא שקובץ latest.json קיים בשורש המאגר.";
+      }
+    }
+
+    function handleGoogleSignIn(response) {
+      $("loginError").classList.add("hidden");
+      try {
+        const payload = decodeJwtPayload(response.credential);
+        const email = String(payload.email || "").trim().toLowerCase();
+        const verified = payload.email_verified === true;
+
+        if (verified && email === CONFIG.ADMIN_EMAIL.toLowerCase()) {
+          currentGoogleIdToken = response.credential;
+          $("adminEmail").textContent = email;
+          $("loginSection").classList.add("hidden");
+          $("adminSection").classList.remove("hidden");
+          setStatus("");
+        } else {
+          currentGoogleIdToken = null;
+          $("loginError").textContent = "חשבון זה אינו מורשה. התחבר עם חשבון המנהל.";
+          $("loginError").classList.remove("hidden");
+        }
+      } catch (_) {
+        $("loginError").textContent = "אימות Google נכשל. נסה שוב.";
+        $("loginError").classList.remove("hidden");
+      }
+    }
+
+    $("promoteBtn").addEventListener("click", async () => {
+      if (!currentGoogleIdToken) {
+        setStatus("פג תוקף ההתחברות. התנתק והתחבר מחדש.", "err");
+        return;
+      }
+      if (CONFIG.WORKER_URL.includes("YOUR-WORKER-NAME")) {
+        setStatus("יש לעדכן את WORKER_URL בקובץ index.html לפני הפרסום.", "err");
+        return;
+      }
+
+      const btn = $("promoteBtn");
+      btn.disabled = true;
+      setStatus("שולף את השחרור האחרון מ-animated-goggles ומאמת בשרת...");
+
+      try {
+        const res = await fetch(CONFIG.WORKER_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + currentGoogleIdToken
+          },
+          body: JSON.stringify({ action: "promote_latest" })
+        });
+        const data = await res.json().catch(() => ({}));
+
+        if (res.status === 401) {
+          currentGoogleIdToken = null;
+          $("adminSection").classList.add("hidden");
+          $("loginSection").classList.remove("hidden");
+          $("loginError").textContent = "פג תוקף הסשן של Google. התחבר מחדש ולחץ שוב.";
+          $("loginError").classList.remove("hidden");
+          return;
+        }
+        if (!res.ok) {
+          throw new Error(data.error || ("שגיאה מהשרת (" + res.status + ")"));
+        }
+
+        if (data.alreadyLatest) {
+          setStatus(data.message || `הגרסה ${data.tag_name} כבר מפורסמת.`, "ok");
+        } else {
+          setStatus(
+            `${data.message || ("הגרסה " + data.tag_name + " פורסמה!")} האתר והאפליקציה יתעדכנו תוך כ-30–60 שניות.`,
+            "ok"
+          );
+          setTimeout(loadStableRelease, 5000);
+        }
+      } catch (err) {
+        setStatus(err.message || "שגיאת רשת בזמן הפרסום.", "err");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    $("signOutBtn").addEventListener("click", () => {
+      currentGoogleIdToken = null;
+      if (window.google && google.accounts && google.accounts.id) {
+        google.accounts.id.disableAutoSelect();
+      }
+      $("adminSection").classList.add("hidden");
+      $("loginSection").classList.remove("hidden");
+      setStatus("");
+    });
+
+    function initGoogleButton() {
+      if (CONFIG.GOOGLE_CLIENT_ID.includes("YOUR_GOOGLE_CLIENT_ID")) {
+        $("loginError").textContent = "חסר GOOGLE_CLIENT_ID ב-index.html (ראה שלב ההקמה).";
+        $("loginError").classList.remove("hidden");
+        return;
+      }
+      if (!window.google || !google.accounts || !google.accounts.id) {
+        setTimeout(initGoogleButton, 250);
+        return;
+      }
+      google.accounts.id.initialize({
+        client_id: CONFIG.GOOGLE_CLIENT_ID,
+        callback: handleGoogleSignIn,
+        auto_select: false,
+        cancel_on_tap_outside: true
+      });
+      google.accounts.id.renderButton($("googleBtnHost"), {
+        theme: "filled_black",
+        size: "large",
+        shape: "pill",
+        text: "signin_with",
+        locale: "he"
+      });
+    }
+
+    window.addEventListener("load", () => {
+      loadStableRelease();
+      initGoogleButton();
+    });
+  </script>
+</body>
+</html>

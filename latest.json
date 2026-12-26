@@ -1,9 +1,9 @@
 {
-  "tag_name": "v12.2.0-b1507",
+  "tag_name": "v12.2.0-b1515",
   "name": "Sonify v12.2.0 (Build",
-  "body": "Direct APK download (signed with persistent key for in-place updates).\nCommit: `df7d2fde78ad71efd450aed8ddcce8ffe70843e0`\n",
-  "published_at": "2026-12-26T20:21:15Z",
-  "promoted_at": "2026-12-26T20:22:52.222Z",
-  "apkUrl": "https://github.com/arirpays-hue/animated-goggles/releases/download/v12.2.0-b1507/Sonify-v12.2.0.apk",
-  "apkSize": 119395544
+  "body": "Direct APK download (signed with persistent key for in-place updates).\nCommit: `d87b7959ac671335b2a23ae81776d3a9c406d07e`\n",
+  "published_at": "2026-12-26T22:09:53Z",
+  "promoted_at": "2026-12-26T22:14:28.277Z",
+  "apkUrl": "https://github.com/arirpays-hue/animated-goggles/releases/download/v12.2.0-b1515/Sonify-v12.2.0.apk",
+  "apkSize": 119406424
 }
